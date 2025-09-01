@@ -1,0 +1,235 @@
+{% extends 'my_students/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    body {
+        background: #f4f8fb;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+        background: #fff;
+    }
+    .card:hover {
+        box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+        transform: translateY(-6px);
+    }
+    .card-header {
+        border-top-left-radius: 12px !important;
+        border-top-right-radius: 12px !important;
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: 0.03em;
+        padding: 1.25rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        box-shadow: inset 0 -3px 6px rgb(19 62 132 / 0.35);
+    }
+    .card-header.bg-primary {
+        background: linear-gradient(135deg, #2e59d9, #224abe);
+        color: #fff;
+    }
+    .card-header.bg-success {
+        background: linear-gradient(135deg, #1cc88a, #0f7b58);
+        color: #fff;
+    }
+    .card-body {
+        padding: 2rem 1.5rem;
+        text-align: center;
+    }
+    .card-footer {
+        border-bottom-left-radius: 12px !important;
+        border-bottom-right-radius: 12px !important;
+        background-color: #f9fafb;
+        padding: 1rem 1rem;
+        text-align: center;
+        box-shadow: inset 0 3px 10px rgba(60,64,67,.15);
+    }
+    .table th {
+        color: #555;
+        font-weight: 600;
+        background-color: #f8f9fa;
+        vertical-align: middle;
+    }
+    .table td {
+        vertical-align: middle;
+    }
+    .icon {
+        margin-right: 8px;
+        color: #007bff;
+        font-size: 1.15rem;
+        filter: drop-shadow(0 0 1px rgba(0,123,255,0.6));
+    }
+    .student-info-table th {
+        width: 40%;
+        font-weight: 600;
+        color: #444;
+        white-space: nowrap;
+        text-align: left;
+        vertical-align: top;
+        padding-top: 1rem;
+    }
+    .student-info-table td {
+        color: #555;
+        text-align: left;
+        padding-top: 1rem;
+        word-break: break-word;
+    }
+    .badge.bg-info {
+        background: linear-gradient(135deg, #6cb2eb, #2176bd);
+        color: #fff!important;
+        font-weight: 600;
+        padding: 0.35em 0.7em;
+        font-size: 0.9rem;
+        border-radius: 50px;
+        letter-spacing: 0.02em;
+        box-shadow: 0 2px 8px rgb(33 150 243 / 0.5);
+        transition: transform 0.3s ease;
+        display: inline-block;
+    }
+    .badge.bg-info:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 14px rgb(33 150 243 / 0.75);
+        cursor: default;
+    }
+    .btn-outline-secondary {
+        border-color: #6c757d;
+        color: #6c757d;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-outline-secondary:hover,
+    .btn-outline-secondary:focus {
+        background-color: #6c757d;
+        color: white;
+        box-shadow: 0 4px 15px rgba(108, 117, 125, 0.6);
+        outline: none;
+        border-color: #6c757d;
+    }
+    /* Responsive corrections */
+    @media (max-width: 576px) {
+        .card-body {
+            padding: 1.25rem 1rem;
+        }
+        .student-info-table th, .student-info-table td {
+            display: block;
+            width: 100%;
+            padding-top: 0.5rem;
+        }
+        .student-info-table th {
+            font-size: 1rem;
+        }
+        .student-info-table td {
+            margin-bottom: 1rem;
+            padding-top: 0;
+        }
+        .card-footer {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="container mt-4 px-2 px-md-0">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Student Info Card -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-primary text-white text-center">
+                    <i class="fas fa-user-graduate icon"></i>
+                    <span>Student: {{ student.name }}</span>
+                </div>
+                <div class="card-body">
+                    {% if student.image %}
+                        <img src="{{ student.image.url }}" alt="{{ student.name }}"
+                             class="rounded-circle shadow mb-3"
+                             style="width:150px; height:150px; object-fit:cover; border: 3px solid #fff;">
+                    {% else %}
+                        <img src="https://via.placeholder.com/150" class="rounded-circle shadow mb-3" alt="No Image">
+                    {% endif %}
+
+                    <table class="table table-borderless text-start mt-3 student-info-table">
+                        <tbody>
+                            <tr><th><i class="fas fa-city icon"></i>City:</th><td>{{ student.city }}</td></tr>
+                            <tr><th><i class="fas fa-map-marker-alt icon"></i>Area:</th><td>{{ student.area }}</td></tr>
+                            <tr><th><i class="fas fa-envelope icon"></i>Email:</th><td>{{ student.email }}</td></tr>
+                            <tr><th><i class="fas fa-phone icon"></i>Phone:</th><td>{{ student.phone }}</td></tr>
+                            <tr><th><i class="fas fa-birthday-cake icon"></i>Birthdate:</th><td>{{ student.birthdate|date:"d M Y" }}</td></tr>
+                            <tr><th><i class="fas fa-venus-mars icon"></i>Gender:</th><td>{{ student.gender }}</td></tr>
+                            <tr><th><i class="fas fa-calendar-check icon"></i>Admission Date:</th><td>{{ student.admission_date|date:"d M Y" }}</td></tr>
+                            <tr>
+                                <th><i class="fas fa-book icon"></i>Courses:</th>
+                                <td>
+                                    {% for course in student.courses.all %}
+                                        <span class="badge bg-info text-white">{{ course.name }}</span>
+                                    {% empty %}
+                                        <span class="text-muted fst-italic">No course assigned</span>
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                            <tr><th><i class="fas fa-sticky-note icon"></i>Notes:</th><td>{{ student.notes|linebreaks }}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <a href="{% url 'my_students:student_list' %}" class="btn btn-outline-secondary btn-sm px-4 py-2">
+                        <i class="fas fa-arrow-left me-2"></i> Back to List
+                    </a>
+                </div>
+            </div>
+
+            <!-- Fee Receipts Table -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center">
+                    <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Fee Receipts</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if student.fee_set.exists %}
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th><i class="fas fa-hashtag icon"></i>Receipt No</th>
+                                    <th><i class="fas fa-rupee-sign icon"></i>Amount</th>
+                                    <th><i class="fas fa-calendar-day icon"></i>Date</th>
+                                    <th><i class="fas fa-cogs icon"></i>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for fee in student.fee_set.all %}
+                                    <tr>
+                                        <td>{{ fee.receipt_no }}</td>
+                                        <td>₹{{ fee.amount }}</td>
+                                        <td>{{ fee.date|date:"d M Y" }}</td>
+                                        <td>
+                                            <a href="{% url 'my_students:receipt_view' fee.receipt_no %}" 
+                                               class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="text-center text-muted p-3 fst-italic">No fees paid yet.</p>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-light text-end fw-semibold">
+                    <span class="me-4"><i class="fas fa-check-circle icon text-success"></i>Total Paid: ₹{{ student.total_paid }}</span>
+                    <span><i class="fas fa-exclamation-triangle icon text-warning"></i>Balance: ₹{{ student.balance }}</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+{% endblock %}

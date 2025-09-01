@@ -1,0 +1,129 @@
+{% extends 'my_students/base.html' %}
+{% block content %}
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, #f0f4f8 0%, #d9e4ec 100%); min-height: 100vh;">
+
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        
+        <!-- Card Header -->
+        <div class="card-header py-3" style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);">
+            <h4 class="mb-0 text-white fw-bold" style="font-size: 32px;">
+                <i class="fas fa-file-invoice-dollar me-2"></i> Fee Collection Report
+            </h4>
+        </div>
+
+        <div class="card-body bg-light p-4">
+
+            <!-- Filter Form -->
+            <form method="get" class="row g-4 align-items-end mb-3 p-3 bg-white rounded-3 shadow-sm">
+                
+                <!-- From Date -->
+                <div class="col-md-3">
+                    <label class="form-label fw-bold" style="font-size: 1.05rem;">
+                        <i class="far fa-calendar-alt text-primary me-1"></i> From Date :
+                    </label>
+                    <input type="date" name="from_date" value="{{ request.GET.from_date }}" 
+                           class="form-control border-light shadow-sm" style="font-size: 1rem;">
+                </div>
+                   
+                <!-- To Date -->
+                <div class="col-md-3">
+                    <label class="form-label fw-bold" style="font-size: 1.05rem;">
+                        <i class="far fa-calendar-alt text-primary me-1"></i> To Date :       
+                    </label>
+                    <input type="date" name="to_date" value="{{ request.GET.to_date }}" 
+                           class="form-control border-light shadow-sm" style="font-size: 1rem;">
+                </div>
+
+                <!-- Payment Mode -->
+                <div class="col-md-3">
+                    <label class="form-label fw-bold" style="font-size: 1.05rem;">
+                        <i class="fas fa-money-bill-wave text-success me-1"></i> Payment Mode :
+                    </label>
+                    <select name="payment_mode" class="form-select border-light shadow-sm" style="font-size: 1rem;">
+                        <option value="">All Modes</option>
+                        <option value="Cash" {% if request.GET.payment_mode == "Cash" %}selected{% endif %}>Cash</option>
+                        <option value="Online" {% if request.GET.payment_mode == "Online" %}selected{% endif %}>Online</option>
+                        <option value="Cheque" {% if request.GET.payment_mode == "Cheque" %}selected{% endif %}>Cheque</option>
+                        <option value="Net Banking" {% if request.GET.payment_mode == "Net Banking" %}selected{% endif %}>Net Banking</option>
+                    </select>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3 d-flex gap-3">
+                    <button type="submit" class="btn btn-primary shadow-sm flex-fill py-2" style="font-size: 1rem;">
+                        <i class="fas fa-filter me-1"></i> Filter
+                    </button>
+                    <a href="{% url 'my_students:fee_report' %}" class="btn btn-secondary shadow-sm flex-fill py-2" style="font-size: 1rem;">
+                        <i class="fas fa-undo me-1"></i> Reset
+                    </a>
+                </div>
+            </form>
+
+            <!-- Total Summary -->
+            <div class="bg-white rounded-3 shadow-sm p-2 mb-4 text-center">
+                <small class="text-muted" style="font-size: 0.95rem;">
+                    <i class="fas fa-wallet text-warning me-1"></i> Total Collected
+                </small>
+                <h4 class="text-success fw-bold mb-0" style="margin-top: 4px;">₹{{ total|floatformat:2 }}</h4>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive rounded-3 shadow-sm">
+                <table class="table table-hover table-borderless mb-0">
+                    <thead class="text-white" style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);">
+                        <tr>
+                            <th><i class="far fa-calendar me-1"></i> Date</th>
+                            <th><i class="fas fa-user-graduate me-1"></i> Student</th>
+                            <th class="text-end"><i class="fas fa-rupee-sign me-1"></i> Amount</th>
+                            <th><i class="fas fa-money-check-alt me-1"></i> Mode</th>
+                            <th><i class="fas fa-comment-dots me-1"></i> Remarks</th>
+                            <th class="text-center"><i class="fas fa-file-invoice me-1"></i> Receipt</th>
+                            <th class="text-center"><i class="fas fa-cog me-1"></i> Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in fees %}
+                        <tr class="border-bottom">
+                            <td>{{ f.date|date:"d M Y" }}</td>
+                            <td>{{ f.student.name }}</td>
+                            <td class="text-end fw-bold text-success">₹{{ f.amount }}</td>
+                            <td>
+                                <span class="badge 
+                                    {% if f.payment_mode == 'Cash' %}bg-success
+                                    {% elif f.payment_mode == 'Online' %}bg-info
+                                    {% elif f.payment_mode == 'Cheque' %}bg-warning
+                                    {% else %}bg-secondary{% endif %}">
+                                    {{ f.payment_mode }}
+                                </span>
+                            </td>
+                            <td>{{ f.remarks|default:"—" }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'my_students:receipt_view' f.receipt_no %}" 
+                                   class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm">
+                                    <i class="far fa-eye me-1"></i> View
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="{% url 'my_students:fee_delete' f.pk %}" 
+                                   class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm"
+                                   onclick="return confirm('Are you sure you want to delete this record?');">
+                                    <i class="far fa-trash-alt me-1"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fas fa-file-invoice fa-2x mb-2"></i>
+                                <p>No fee records found</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

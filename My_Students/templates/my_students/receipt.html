@@ -1,0 +1,132 @@
+{% extends 'my_students/base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div style="background:white;padding:30px;border-radius:8px;max-width:700px;margin:20px auto;box-shadow:0 0 20px rgba(0,0,0,0.1);font-family:Arial, sans-serif;">
+    <!-- Header Section -->
+    <div style="text-align:center;margin-bottom:20px;">
+        {% if settings.logo %}
+        <img src="{{ settings.logo.url }}" style="height:80px;margin-bottom:10px;">
+        {% endif %}
+        <h2 style="margin:5px 0;color:#333;">{{ settings.institute_name|default:"EDUCATION INSTITUTE" }}</h2>
+        <p style="margin:5px 0;color:#666;">
+            {{ settings.address|default:"123 Education Street, Knowledge City" }}<br>
+            Phone: {{ settings.phone|default:"+1 234 567 8900" }} | Email: {{ settings.email|default:"info@institute.com" }}
+        </p>
+    </div>
+
+    <!-- Receipt Title -->
+    <div style="text-align:center;margin-bottom:20px;border-bottom:2px solid #eee;padding-bottom:10px;">
+        <h3 style="margin:0;color:#2c3e50;">FEE PAYMENT RECEIPT</h3>
+        <p style="margin:5px 0;color:#666;">
+            <i class="fas fa-hashtag"></i> <strong>{{ fee.receipt_no }}</strong> | 
+            <i class="far fa-calendar-alt"></i> <strong>{{ fee.date|date:"d M Y" }}</strong>
+        </p>
+    </div>
+
+    <!-- Student Information -->
+    <div style="margin-bottom:25px;background:#f9f9f9;padding:15px;border-radius:5px;">
+        <h4 style="margin-top:0;color:#2c3e50;border-bottom:1px solid #eee;padding-bottom:8px;">
+            <i class="fas fa-user-graduate"></i> STUDENT DETAILS
+        </h4>
+        <p style="margin:8px 0;"><i class="fas fa-user"></i> <strong>Name:</strong> {{ fee.student.name }}</p>
+        <p style="margin:8px 0;"><i class="fas fa-id-card"></i> <strong>ID/Reg No:</strong> {{ fee.student.id|default:"N/A" }}</p>
+    </div>
+
+    <!-- Payment Details -->
+    <div style="margin-bottom:25px;">
+        <h4 style="margin-top:0;color:#2c3e50;border-bottom:1px solid #eee;padding-bottom:8px;">
+            <i class="fas fa-money-bill-wave"></i> PAYMENT DETAILS
+        </h4>
+        
+        <table style="width:100%;border-collapse:collapse;margin-bottom:15px;">
+            <thead>
+                <tr style="background:#f2f2f2;">
+                    <th style="padding:10px;text-align:left;border-bottom:1px solid #ddd;">Description</th>
+                    <th style="padding:10px;text-align:right;border-bottom:1px solid #ddd;">Amount (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+               
+                {% if fee.discount %}
+                <tr>
+                    <td style="padding:10px;border-bottom:1px solid #eee;">Discount</td>
+                    <td style="padding:10px;text-align:right;border-bottom:1px solid #eee;">-₹{{ fee.discount }}</td>
+                </tr>
+                {% endif %}
+                <tr style="font-weight:bold;">
+                    <td style="padding:10px;border-bottom:2px solid #ddd;">Amount Paid</td>
+                    <td style="padding:10px;text-align:right;border-bottom:2px solid #ddd;">₹{{ fee.amount }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="background:#f9f9f9;padding:15px;border-radius:5px;">
+            <h5 style="margin-top:0;color:#2c3e50;"><i class="fas fa-info-circle"></i> PAYMENT INFORMATION</h5>
+            <p style="margin:8px 0;"><i class="fas fa-wallet"></i> <strong>Payment Mode:</strong> {{ fee.payment_mode|default:"Cash" }}</p>
+            <p style="margin:8px 0;"><i class="fas fa-user-tie"></i> <strong>Received By:</strong> {{ fee.received_by|default:"Admin" }}</p>
+        </div>
+    </div>
+
+    <!-- Courses List -->
+    <div style="margin-bottom:25px;">
+        <h4 style="margin-top:0;color:#2c3e50;border-bottom:1px solid #eee;padding-bottom:8px;">
+            <i class="fas fa-book"></i> ENROLLED COURSES
+        </h4>
+        <ul style="margin:0;padding-left:20px;">
+            {% for c in fee.student.courses.all %}
+                <li style="margin-bottom:5px;"><i class="fas fa-check-circle" style="color:#27ae60;"></i> {{ c.name }} - ₹{{ c.price }}</li>
+            {% empty %}
+                <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> No courses enrolled</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align:center;margin-top:30px;padding-top:15px;border-top:1px dashed #ccc;color:#666;">
+        <p style="margin:5px 0;">{{ settings.footer_text|default:"Thank you for your payment!" }}</p>
+        <p style="margin:5px 0;font-size:0.9em;">
+            <i class="fas fa-info-circle"></i> This is computer generated receipt. No signature required.
+        </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="margin-top:30px;text-align:center;">
+        <button onclick="window.print()" style="background:#3498db;color:white;border:none;padding:10px 20px;border-radius:4px;cursor:pointer;margin-right:10px;">
+            <i class="fas fa-print"></i> Print Receipt
+        </button>
+        <a href="{% url 'my_students:student_list' %}" style="background:#95a5a6;color:white;border:none;padding:10px 20px;border-radius:4px;text-decoration:none;display:inline-block;">
+            <i class="fas fa-arrow-left"></i> Back to Students
+        </a>
+    </div>
+</div>
+
+<style>
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+        .container, .container * {
+            visibility: visible;
+        }
+        .container {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            box-shadow: none;
+        }
+        button, a {
+            display: none !important;
+        }
+    }
+    
+    /* Font Awesome icon spacing */
+    i.fas, i.far {
+        margin-right: 8px;
+        width: 16px;
+        text-align: center;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'my_students/base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+        <!-- Header -->
+        <div class="card-header py-3" style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);">
+            <h3 class="mb-0 text-white fw-bold">
+                <i class="fas fa-money-check-alt me-2"></i> Add Fee for {{ student.name }}
+            </h3>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body bg-light p-4">
+            
+            <!-- Fee Summary -->
+            <div class="mb-4 p-3 bg-white rounded-3 shadow-sm">
+                <p class="mb-1">
+                    <strong>Total Fee:</strong> ₹{{ student.total_course_fee }}
+                </p>
+                <p class="mb-1 text-success fw-bold">
+                    <strong>Paid:</strong> ₹{{ student.total_paid }}
+                </p>
+                <p class="mb-0 text-danger fw-bold">
+                    <strong>Remaining Fees:</strong> ₹{{ student.balance }}
+                </p>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Payment Form -->
+            <form method="post" class="row g-4">
+                {% csrf_token %}
+
+                <!-- Amount -->
+                <div class="col-md-6">
+                    <label for="amount" class="form-label fw-bold" style="font-size: 1.05rem;">
+                        <i class="fas fa-rupee-sign me-1 text-primary"></i> Amount
+                    </label>
+                    <input name="amount" id="amount" type="number" step="0.01"
+                           class="form-control border-light shadow-sm" 
+                           placeholder="Enter payment amount" required>
+                </div>
+
+                <!-- Payment Mode -->
+                <div class="col-md-6">
+                    <label for="payment_mode" class="form-label fw-bold" style="font-size: 1.05rem;">
+                        <i class="fas fa-money-bill-wave me-1 text-success"></i> Payment Method
+                    </label>
+                    <select name="payment_mode" id="payment_mode" 
+                            class="form-select border-light shadow-sm" required>
+                        <option value="">-- Select Method --</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Online">Online</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Net Banking">Net Banking</option>
+                    </select>
+                </div>
+
+                <!-- Remarks -->
+                <div class="col-12">
+                    <label for="remarks" class="form-label fw-bold" style="font-size: 1.05rem;">
+                        <i class="fas fa-comment-dots me-1 text-info"></i> Remarks
+                    </label>
+                    <textarea name="remarks" id="remarks" rows="3"
+                              class="form-control border-light shadow-sm"
+                              placeholder="Enter any remarks (optional)"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12 text-end">
+                    <button class="btn btn-success px-4 py-2 shadow-sm" type="submit" style="font-size: 1rem;">
+                        <i class="fas fa-save me-1"></i> Record Payment & Generate Receipt
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

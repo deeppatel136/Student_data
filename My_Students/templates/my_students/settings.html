@@ -1,0 +1,49 @@
+{% extends 'my_students/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white d-flex align-items-center">
+            <i class="fas fa-cogs me-2"></i>
+            <h4 class="mb-0">Institute Settings</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                {% csrf_token %}
+
+                <!-- Institute Name -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-university me-1"></i> Institute Name
+                    </label>
+                    <input type="text" name="institute_name" value="{{ settings.institute_name }}"
+                           class="form-control form-control-lg" placeholder="Enter institute name" required>
+                </div>
+
+                <!-- Logo Upload -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-image me-1"></i> Logo
+                    </label>
+                    <input type="file" name="logo" accept="image/*" class="form-control">
+                    {% if settings.logo %}
+                        <div class="mt-2">
+                            <small class="text-muted">Current Logo:</small><br>
+                            <img src="{{ settings.logo.url }}" class="img-thumbnail mt-1" style="max-height: 60px;">
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Save Button -->
+                <div class="text-end">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-save me-1"></i> Save Settings
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

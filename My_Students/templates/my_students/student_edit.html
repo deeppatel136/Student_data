@@ -1,0 +1,355 @@
+{% extends 'my_students/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-color: #4CAF50;
+        --secondary-color: #2196F3;
+        --accent-color: #FF9800;
+        --light-bg: #f5f9ff;
+        --border-color: #e0e0e0;
+        --text-color: #333333;
+    }
+    
+    .form-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 2.5rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .form-title {
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 0.75rem;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .form-title i {
+        color: var(--secondary-color);
+    }
+    
+    .form-group {
+        margin-bottom: 1.75rem;
+    }
+    
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .form-label i {
+        color: var(--secondary-color);
+        width: 20px;
+        text-align: center;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: var(--secondary-color);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+    
+    .form-select {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        background-color: white;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+    }
+    
+    .form-file {
+        display: block;
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px dashed var(--secondary-color);
+        border-radius: 6px;
+        background-color: rgba(33, 150, 243, 0.05);
+        text-align: center;
+        cursor: pointer;
+    }
+    
+    .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    .course-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+    }
+    
+    .course-item {
+        background: var(--light-bg);
+        padding: 1rem;
+        border-radius: 6px;
+        border-left: 4px solid var(--accent-color);
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s;
+    }
+    
+    .course-item:hover {
+        transform: translateY(-2px);
+    }
+    
+    .course-checkbox {
+        margin-right: 0.75rem;
+        accent-color: var(--primary-color);
+        width: 18px;
+        height: 18px;
+    }
+    
+    .course-price {
+        margin-left: auto;
+        background: var(--primary-color);
+        color: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+    }
+    
+    .submit-btn {
+        background: linear-gradient(135deg, var(--primary-color) 0%, #388E3C 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 2rem auto 0;
+        width: 200px;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    }
+    
+    .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+    
+    .form-divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--border-color), transparent);
+        margin: 1.5rem 0;
+    }
+    
+    .current-image {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    
+    .current-image img {
+        height: 60px;
+        width: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+    }
+    
+    .current-image small {
+        color: #6c757d;
+    }
+    
+    @media (max-width: 768px) {
+        .two-column {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .form-container {
+            padding: 1.5rem;
+        }
+        
+        .course-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <h1 class="form-title">
+        <i class="fas fa-user-edit"></i> Edit Student
+    </h1>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="two-column">
+            <!-- Left Column -->
+            <div>
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input type="text" name="name" value="{{ student.name }}" class="form-control" required>
+                </div>
+                
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input type="email" name="email" value="{{ student.email }}" class="form-control">
+                </div>
+                
+                <!-- Gender -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-venus-mars"></i> Gender
+                    </label>
+                    <select name="gender" class="form-select">
+                        <option value="">-- Select Gender --</option>
+                        <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+                
+                <!-- Area -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt"></i> Area
+                    </label>
+                    <input type="text" name="area" value="{{ student.area }}" class="form-control">
+                </div>
+                
+                <!-- Profile Image -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-camera"></i> Profile Image
+                    </label>
+                    <input type="file" name="image" class="form-file">
+                    {% if student.image %}
+                    <div class="current-image">
+                        <small>Current:</small>
+                        <img src="{{ student.image.url }}">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div>
+                <!-- Phone -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-phone"></i> Phone
+                    </label>
+                    <input type="text" name="phone" value="{{ student.phone }}" class="form-control">
+                </div>
+                
+                <!-- Birthdate -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-birthday-cake"></i> Birthdate
+                    </label>
+                    <input type="date" name="birthdate" value="{{ student.birthdate }}" class="form-control">
+                </div>
+                
+                <!-- City -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-city"></i> City
+                    </label>
+                    <input type="text" name="city" value="{{ student.city }}" class="form-control">
+                </div>
+                
+                <!-- Admission Date -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-calendar-check"></i> Admission Date
+                    </label>
+                    <input type="date" name="admission_date" value="{{ student.admission_date }}" class="form-control">
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-divider"></div>
+        
+        <!-- Courses -->
+        <div class="form-group">
+            <label class="form-label">
+                <i class="fas fa-book-open"></i> Courses (Select Multiple)
+            </label>
+            <ul class="course-list">
+                {% for c in courses %}
+                <li class="course-item">
+                    <input type="checkbox" name="courses" value="{{ c.pk }}" id="course{{ c.pk }}" class="course-checkbox"
+                           {% if c in student.courses.all %}checked{% endif %}>
+                    <label for="course{{ c.pk }}">{{ c.name }}</label>
+                    <span class="course-price">₹{{ c.price }}</span>
+                </li>
+                {% empty %}
+                <li class="course-item">
+                    No courses available. <a href="{% url 'my_students:course_add' %}">Add course</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="form-divider"></div>
+        
+        <!-- Notes -->
+        <div class="form-group">
+            <label class="form-label">
+                <i class="fas fa-sticky-note"></i> Notes
+            </label>
+            <textarea name="notes" class="form-control form-textarea">{{ student.notes }}</textarea>
+        </div>
+        
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn">
+            <i class="fas fa-save"></i> Update Student
+        </button>
+    </form>
+</div>
+
+{% endblock %}

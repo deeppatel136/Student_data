@@ -1,0 +1,60 @@
+{% extends "my_students/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">📋 Mark Attendance</h2>
+
+    <!-- Date Picker -->
+    <form method="get" class="mb-4 text-center">
+        <label for="date" class="fw-bold">Select Date: </label>
+        <input type="date" id="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" class="form-control d-inline w-auto">
+        <button type="submit" class="btn btn-primary ms-2">Go</button>
+    </form>
+
+    <!-- Attendance Form -->
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                {% with existing_map.student.id as record %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>
+                        <select name="status_{{ student.id }}" class="form-select">
+                            <option value="Present" {% if existing_map.student.id and existing_map.student.id.status == "Present" %}selected{% endif %}>Present</option>
+                            <option value="Absent" {% if existing_map.student.id and existing_map.student.id.status == "Absent" %}selected{% endif %}>Absent</option>
+                            <option value="Leave" {% if existing_map.student.id and existing_map.student.id.status == "Leave" %}selected{% endif %}>Leave</option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" name="remarks_{{ student.id }}" 
+                               value="{% if existing_map.student.id %}{{ existing_map.student.id.remarks }}{% endif %}"
+                               class="form-control">
+                    </td>
+                </tr>
+                {% endwith %}
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-muted">No students found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success px-4">✅ Save Attendance</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
